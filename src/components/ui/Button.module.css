@@ -1,0 +1,81 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease,
+    color var(--duration) ease,
+    filter var(--duration) ease,
+    transform var(--duration-fast) ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sm {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.button:hover .icon {
+  transform: translateX(3px);
+}
+
+.button:hover .icon[data-icon='download'] {
+  transform: translateY(2px);
+}
+
+/* Variants */
+
+.primary {
+  background: var(--gradient);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.primary:hover {
+  filter: brightness(1.08) saturate(1.05);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ghost {
+  padding-inline: 12px;
+  color: var(--text-muted);
+}
+
+.ghost:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}

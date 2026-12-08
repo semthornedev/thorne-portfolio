@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- The title and description are also synced at runtime from src/data/portfolio.ts -->
+    <title>Sem Thorne — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sem Thorne, a Full Stack Developer from Phnom Penh building modern web applications with React, TypeScript, ASP.NET Core and Node.js."
+    />
+    <meta name="theme-color" content="#f4f7fc" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!--
+      Applies the saved theme before the first paint so there is no flash.
+      DEFAULT_THEME can be 'dark', 'light' or 'system' (follows the visitor's OS setting).
+    -->
+    <script>
+      (function () {
+        var DEFAULT_THEME = 'light';
+        var theme = DEFAULT_THEME;
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'dark' || saved === 'light') theme = saved;
+        } catch (error) {}
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

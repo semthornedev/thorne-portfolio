@@ -1,0 +1,124 @@
+.layout {
+  display: grid;
+  gap: clamp(40px, 5vw, 56px);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.paragraph {
+  color: var(--text-muted);
+}
+
+/* Highlight cards */
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.highlight {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition:
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+.highlight:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.highlightIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.highlight:hover .highlightIcon {
+  transform: translateY(-2px);
+}
+
+.highlightTitle {
+  font-size: 1.05rem;
+}
+
+.highlightText {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Right column */
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.fact {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  margin: 0 -1px -1px 0;
+}
+
+/* An odd last fact fills the whole row instead of leaving an empty cell. */
+.fact:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.fact dt {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.fact dd {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--text);
+}

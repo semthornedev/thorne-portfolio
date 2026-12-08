@@ -1,0 +1,156 @@
+.section {
+  /* Tall enough that the nav can mark "Contact" active at the bottom of the page. */
+  min-height: 70vh;
+}
+
+.layout {
+  display: grid;
+  /* minmax(0, …) lets long values (the email) shorten with "…" instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 56px);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.message {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Contact channels */
+
+.channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color var(--duration) ease;
+}
+
+.channel:hover {
+  border-color: var(--border-strong);
+}
+
+.channelIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.channelText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.channelLabel {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.channelValue {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  transition: color var(--duration) ease;
+}
+
+/* Plain text such as an address may wrap instead of being cut off. */
+.channelValue[data-wrap='true'] {
+  white-space: normal;
+}
+
+a.channelValue:hover {
+  color: var(--cyan);
+}
+
+.copy {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition:
+    color var(--duration) ease,
+    border-color var(--duration) ease;
+}
+
+.copy:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.copy[data-copied='true'] {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+/* Meta */
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.meta dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.meta dd {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.formColumn {
+  min-width: 0;
+}

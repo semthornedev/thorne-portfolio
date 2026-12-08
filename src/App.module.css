@@ -1,0 +1,16 @@
+.shell {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Desktop: content column + sticky information panel */
+.shell[data-with-panel='true'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 56px;
+}
+
+.main {
+  min-width: 0;
+}

@@ -1,0 +1,62 @@
+.footer {
+  position: relative;
+  margin-top: var(--section-space);
+  border-top: 1px solid var(--border);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(480px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow-line), transparent);
+  transform: translateX(-50%);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 36px var(--gutter);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.copy {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--duration) ease;
+}
+
+.top svg {
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.top:hover {
+  color: var(--cyan);
+}
+
+.top:hover svg {
+  transform: translateY(-3px);
+}

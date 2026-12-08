@@ -1,0 +1,41 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition:
+    color var(--duration) ease,
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+.toggle:hover {
+  color: var(--cyan);
+  border-color: var(--border-strong);
+  background: var(--cyan-soft);
+}
+
+.icons {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.sun,
+.moon {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.3s ease;
+}
+
+/* Show the icon of the theme you would switch to. */
+.icons[data-theme='dark'] .moon,
+.icons[data-theme='light'] .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}

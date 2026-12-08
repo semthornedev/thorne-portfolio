@@ -1,0 +1,229 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-height);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease;
+}
+
+.header[data-scrolled='true'] {
+  background: var(--header-bg);
+  border-bottom-color: var(--border);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Brand */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  border-radius: var(--radius-sm);
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  transition: border-color var(--duration) ease;
+}
+
+/* Small glowing notch on the logo mark. */
+.mark::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gradient);
+}
+
+.brand:hover .mark {
+  border-color: var(--cyan);
+}
+
+.brandText {
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Links */
+
+.link {
+  position: relative;
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--duration) ease;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.link:hover,
+.link[aria-current='true'] {
+  color: var(--text);
+}
+
+.link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+}
+
+/* Scroll progress line */
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity var(--duration) ease;
+}
+
+.header[data-scrolled='true'] .progress {
+  opacity: 1;
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
+
+/* Mobile & tablet: links become a dropdown panel */
+@media (max-width: 899.98px) {
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: var(--gutter);
+    right: var(--gutter);
+    display: grid;
+    gap: 2px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-solid);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--duration) ease,
+      transform var(--duration) var(--ease-out),
+      visibility 0s linear var(--duration);
+  }
+
+  .menu[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--duration) ease,
+      transform var(--duration) var(--ease-out),
+      visibility 0s;
+  }
+
+  .link {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .link::after {
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+  }
+
+  .link[aria-current='true'] {
+    background: var(--accent-soft);
+  }
+
+  .link[aria-current='true']::after {
+    transform: scaleY(1);
+  }
+}
+
+/* Not enough room next to all six links on small laptops; the hero and contact sections still offer it. */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  .resume {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .brandText,
+  .resume {
+    display: none;
+  }
+}

@@ -1,0 +1,187 @@
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Cursor spotlight + glowing top edge */
+.form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 0%), var(--spotlight), transparent 70%);
+}
+
+.form::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow-line), transparent);
+}
+
+.head {
+  margin-bottom: 4px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.title {
+  margin-top: 6px;
+  font-size: 1.4rem;
+}
+
+.row {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 560px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.required {
+  margin-left: 4px;
+  color: var(--cyan);
+}
+
+.optional {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+textarea.input {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.input:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border-strong));
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input:focus-visible {
+  border-color: var(--cyan);
+  outline: 2px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.field[data-invalid='true'] .input {
+  border-color: var(--danger);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--danger);
+  animation: error-in 0.25s var(--ease-out);
+}
+
+/* Visually hidden spam trap */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 4px;
+}
+
+.note {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Kept in the DOM (so screen readers announce changes) but takes no space while empty. */
+.status:empty {
+  margin-top: -18px;
+}
+
+.status svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.status[data-status='sent'],
+.status[data-status='mailto'] {
+  color: var(--success);
+}
+
+.status[data-status='error'] {
+  color: var(--danger);
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
